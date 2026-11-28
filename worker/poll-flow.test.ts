@@ -22,8 +22,8 @@ function receive<T extends ServerMessage>(
   const signal = AbortSignal.timeout(1_800);
   return new Promise((resolve, reject) => {
     signal.addEventListener("abort", () => reject(new Error("Poll response did not arrive")), { once: true });
-    const onMessage = (event: MessageEvent<string>) => {
-      const message = JSON.parse(event.data) as ServerMessage;
+    const onMessage = (event: MessageEvent) => {
+      const message = JSON.parse(String(event.data)) as ServerMessage;
       if (matches(message)) {
         socket.removeEventListener("message", onMessage);
         resolve(message);
@@ -56,7 +56,7 @@ it("task 371: counts two voters in the same live poll", async () => {
     const url = new URL("/api/polls/" + id + "/ws", baseUrl);
     url.protocol = "ws:";
     url.search = new URLSearchParams(viewer).toString();
-    return url;
+    return url.href;
   };
   const host = new WebSocket(socketUrl({ host: hostKey }));
   const ana = new WebSocket(socketUrl({ user: "voter-a" }));
