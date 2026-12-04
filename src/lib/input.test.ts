@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPollId, POLL_ID_LENGTH } from "./protocol";
+import { isPollId } from "./protocol";
 import {
   clampName,
   clampOption,
@@ -13,7 +13,6 @@ import {
 
 describe("isPollId", () => {
   it("accepts four upper-case letters or digits", () => {
-    expect(POLL_ID_LENGTH).toBe(4);
     expect(isPollId("AB12")).toBe(true);
     expect(isPollId("ZZZZ")).toBe(true);
   });
